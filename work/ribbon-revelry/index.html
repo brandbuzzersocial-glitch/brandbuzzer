@@ -91,6 +91,11 @@ h1,h2,h3{margin:0;font-weight:500;line-height:1.05;letter-spacing:-.03em;text-wr
 .bf{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center;margin-top:30px}.bf .im{aspect-ratio:16/10;border-radius:22px;overflow:hidden}.bf img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}.bf:hover img{transform:scale(1.04)}
 .bf h2{font-size:var(--fs-h2);margin:16px 0 14px;line-height:1.05}.bf p{color:#555;font-size:var(--fs-lead);margin:0 0 24px}
 @media(max-width:900px){.bf{grid-template-columns:1fr;gap:22px}}
+
+html{overflow-x:clip}.cg{overflow:clip}
+@media(max-width:560px){section.ind .g a{padding:16px}section.ind .g h3{font-size:clamp(14px,4.2vw,18px);letter-spacing:-.02em}}
+@media(max-width:360px){h1,h2,h3{overflow-wrap:break-word}section.ind .g h3{font-size:13px}.tg span{white-space:normal}}
+@media(pointer:coarse){nav .l a,nav .r a{display:inline-flex;align-items:center;min-height:44px}footer ul{gap:0}footer ul a{display:inline-flex;align-items:center;min-height:40px}.bc a{display:inline-flex;align-items:center;min-height:40px}}
 </style>
 <script type="application/ld+json" class="ldp">{"@context":"https://schema.org","@type":"CreativeWork","name":"Ribbon Revelry – SEO · Growth engine","description":"Turned scattered visuals into an SEO-ready growth engine: three service lines, one brand that ranks.","image":"https://www.brandbuzzersocial.com/img/ribbon-revelry-01.webp","creator":{"@type":"Organization","name":"Brand Buzzer","url":"https://www.brandbuzzersocial.com/"},"url":"https://www.brandbuzzersocial.com/work/ribbon-revelry/","inLanguage":"en"}</script><script type="application/ld+json" class="ldp">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.brandbuzzersocial.com/"},{"@type":"ListItem","position":2,"name":"Work","item":"https://www.brandbuzzersocial.com/work/"},{"@type":"ListItem","position":3,"name":"Ribbon Revelry","item":"https://www.brandbuzzersocial.com/work/ribbon-revelry/"}]}</script></head>
 <body>
@@ -330,11 +335,11 @@ nav .lg{font-size:26px;font-weight:700;letter-spacing:-.04em}nav .lg span{font-w
 <script>
 (()=>{const st=document.getElementById('rwst'),sec=document.getElementById('rwall');if(!st||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const src=[];for(let k=1;k<=21;k++)src.push('media/wall/w'+String(k).padStart(2,'0')+'.jpg');for(let k=1;k<=12;k++)src.push('media/wall/p'+String(k).padStart(2,'0')+'.jpg');
-const mob=innerWidth<700,N=mob?22:40,rnd=(a,b)=>a+Math.random()*(b-a),tiles=[];
+const mob=innerWidth<700,N=mob?28:40,rnd=(a,b)=>a+Math.random()*(b-a),tiles=[];
 for(let i=0;i<N;i++){const e=document.createElement('div');e.className='t';const im=document.createElement('img');im.loading='lazy';im.decoding='async';im.alt='';im.src=src[i%src.length];e.appendChild(im);st.appendChild(e);
- const a=rnd(0,Math.PI*2),r=rnd(mob?120:260,mob?420:900);tiles.push({e,x:Math.cos(a)*r*1.35,y:Math.sin(a)*r*.75,z0:i/N+rnd(-.01,.01)})}
+ const a=rnd(0,Math.PI*2),r=rnd(mob?120:260,mob?420:900);tiles.push({e,x:Math.cos(a)*r*(mob?.9:1.35),y:Math.sin(a)*r*(mob?1.6:.75),z0:i/N+rnd(-.01,.01)})}
 let flow=0,last=0,on=false,raf=0;
-function frame(now){if(!on)return;const dt=last?Math.min(.05,(now-last)/1000):0;last=now;flow+=dt*.09;const D=3000,sc=Math.min(innerWidth/1500,innerHeight/900)*(mob?1.4:1.05);
+function frame(now){if(!on)return;const dt=last?Math.min(.05,(now-last)/1000):0;last=now;flow+=dt*.09;const D=3000,sc=Math.min(innerWidth/1500,innerHeight/900)*(mob?1.9:1.05);
  for(const t of tiles){const zf=(t.z0+flow)%1,z=200-zf*D,op=Math.min(1,(1-zf)*2.4)*Math.min(1,zf*6);t.e.style.transform=`translate3d(${t.x*sc}px,${t.y*sc}px,${z}px) scale(${sc})`;t.e.style.opacity=op.toFixed(3)}
  raf=requestAnimationFrame(frame)}
 new IntersectionObserver(es=>{on=es[0].isIntersecting;cancelAnimationFrame(raf);if(on){last=0;raf=requestAnimationFrame(frame)}},{rootMargin:'100px'}).observe(sec)})();
@@ -463,10 +468,10 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:var(
 .sec{padding:100px 0;border-bottom:1px solid #222}
 .sec.wt{background:var(--w);color:var(--k);border:0}
 .sec h2{font-size:var(--fs-h2);margin-bottom:46px;line-height:1.05}
-.dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--l);border-left:1px solid var(--l)}
-.dl div{border-right:1px solid var(--l);border-bottom:1px solid var(--l);padding:30px 28px 34px}
-.dl b{display:block;font-size:var(--fs-h4);font-weight:600;letter-spacing:-.02em;margin-bottom:8px}.dl p{margin:0;color:#666;font-size:var(--fs-sm)}
-.dl .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid #aaa;font-size:var(--fs-xs);color:#777;margin-bottom:22px}
+.dlv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--l);border-left:1px solid var(--l)}
+.dlv div{border-right:1px solid var(--l);border-bottom:1px solid var(--l);padding:30px 28px 34px}
+.dlv b{display:block;font-size:var(--fs-h4);font-weight:600;letter-spacing:-.02em;margin-bottom:8px}.dlv p{margin:0;color:#666;font-size:var(--fs-sm)}
+.dlv .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid #aaa;font-size:var(--fs-xs);color:#777;margin-bottom:22px}
 .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:#262626;border:1px solid #262626}
 .res div{background:var(--k);padding:34px 30px}.res b{display:block;font-size:var(--fs-stat);font-weight:600;letter-spacing:-.06em;line-height:.95;color:var(--or)}.res span{display:block;margin-top:14px;font-size:var(--fs-sm)}.res small{display:block;color:#8a8a8a;margin-top:4px;font-size:var(--fs-xs)}
 .stp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;counter-reset:s}
@@ -498,8 +503,8 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:var(
 .pb div{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.pb a{font-size:var(--fs-xs);border:1px solid #444;border-radius:999px;padding:6px 13px;transition:.2s}.pb a:hover{background:var(--or);color:var(--k);border-color:var(--or)}
 .wl a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 300px;gap:24px;align-items:center;padding:26px 0;border-bottom:1px solid #262626}
 .wl b{font-size:clamp(22px,2.4vw,34px);font-weight:500;letter-spacing:-.03em;line-height:1.1}.wl span{color:#a5a5a5;font-size:14px}.wl em{font-style:normal;text-align:right;color:var(--or);font-size:14px}.wl a:hover b{color:var(--or)}
-@media(max-width:900px){.ph .lead,.stp{grid-template-columns:1fr 1fr}.dl{grid-template-columns:1fr 1fr}.phi{height:300px}.wl a{grid-template-columns:1fr;gap:2px}.wl em{text-align:left;overflow-wrap:anywhere}}
-@media(max-width:560px){.ph .lead,.stp,.dl{grid-template-columns:1fr}}
+@media(max-width:900px){.ph .lead,.stp{grid-template-columns:1fr 1fr}.dlv{grid-template-columns:1fr 1fr}.phi{height:300px}.wl a{grid-template-columns:1fr;gap:2px}.wl em{text-align:left;overflow-wrap:anywhere}}
+@media(max-width:560px){.ph .lead,.stp,.dlv{grid-template-columns:1fr}}
 </style>
 
 <style>
@@ -687,7 +692,7 @@ const FEAT=`<section class="sec feat"><div class="w"><p class="kk">Packaging · 
 <div class="two"><figure data-o="truvia-packaging"><img decoding="async" src="img/truvia-packaging-06.webp" alt="Truvia almonds pouch held in hand over almonds" loading="lazy"><figcaption>#PackedByBrandBuzzer</figcaption></figure><figure data-o="truvia-packaging"><img decoding="async" src="img/truvia-packaging-16.webp" alt="Truvia almonds back of pack with nutrition facts" loading="lazy"><figcaption>Back of pack</figcaption></figure></div></div></div></div></section>`;
 const svcPage=s=>{const i=SV.indexOf(s),nx=SV[(i+1)%SV.length],pv=SV[(i+SV.length-1)%SV.length];const work=s.work.map(id=>byId[id]).filter(Boolean);
 return head(`<a href="#services">Services</a> / ${E(s.n)}`,E(s.n),E(s.lead),E(s.more),s.hero)+
-`<section class="sec wt"><div class="w"><p class="kk">${E(s.n)} services</p><h2>${E(s.hook)}</h2><div class="dl">${s.does.map((d,j)=>`<div><span class="n">${j+1}</span><b>${E(d[0])}</b><p>${E(d[1])}</p></div>`).join('')}</div></div></section>`+
+`<section class="sec wt"><div class="w"><p class="kk">${E(s.n)} services</p><h2>${E(s.hook)}</h2><div class="dlv">${s.does.map((d,j)=>`<div><span class="n">${j+1}</span><b>${E(d[0])}</b><p>${E(d[1])}</p></div>`).join('')}</div></div></section>`+
 (s.id==='branding'?FEAT:'')+(s.results.length?`<section class="sec"><div class="w"><p class="kk">Results</p><h2>${E(s.n).replace(/ \(.*\)/,'')} results from real clients.</h2><div class="res">${s.results.map(r=>`<div><b>${E(r[0])}</b><span>${E(r[1])}</span></div>`).join('')}</div></div></section>`:'')+
 (work.length?`<section class="sec"><div class="w"><p class="kk">Selected work</p><h2>${E(s.n).replace(/ \(.*\)/,'')} portfolio.</h2><div class="gr">${work.map(card).join('')}</div></div></section>`:'')+
 (s.cases.length?`<section class="sec"><div class="w"><p class="kk">Case studies</p><h2>${E(s.n).replace(/ \(.*\)/,'')} case studies.</h2><div class="gr">${s.cases.map(caseCard).join('')}</div></div></section>`:'')+

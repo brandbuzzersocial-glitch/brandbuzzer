@@ -95,6 +95,19 @@ h1,h2,h3{margin:0;font-weight:500;line-height:1.05;letter-spacing:-.03em;text-wr
 html{overflow-x:clip}.cg{overflow:clip}
 @media(max-width:560px){section.ind .g a{padding:16px}section.ind .g h3{font-size:clamp(14px,4.2vw,18px);letter-spacing:-.02em}}
 .ph .lr{display:flex;flex-direction:column;justify-content:space-between;align-self:stretch;gap:28px}.ph .clogo{width:min(80%,440px);height:auto;margin:auto}@media(max-width:900px){.ph .clogo{align-self:flex-start;width:min(70%,260px)}}
+footer .w .cols{grid-template-columns:repeat(4,minmax(0,1fr)) 180px;align-items:start}
+.coinw{perspective:700px;display:flex;justify-content:center;align-items:center;height:180px}
+.coin{position:relative;width:132px;height:132px;transform-style:preserve-3d;animation:coinspin 6s linear infinite}
+.coin i{position:absolute;inset:0;border-radius:50%;background:repeating-linear-gradient(90deg,#7e7e7e 0 2px,#ededed 2px 4px,#a3a3a3 4px 6px);-webkit-mask:radial-gradient(circle,transparent 56px,#000 56.5px);mask:radial-gradient(circle,transparent 56px,#000 56.5px)}
+.coin b{position:absolute;inset:0;border-radius:50%;display:flex;align-items:center;justify-content:center;backface-visibility:hidden}
+.coin b::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,#fafafa,#8a8a8a 12%,#efefef 25%,#6f6f6f 40%,#e2e2e2 55%,#868686 70%,#f6f6f6 84%,#9c9c9c 94%,#fafafa);-webkit-mask:radial-gradient(circle,transparent 56px,#000 56.5px);mask:radial-gradient(circle,transparent 56px,#000 56.5px);filter:drop-shadow(0 0 1px rgba(255,255,255,.6))}
+.coin b span{font-size:56px;font-weight:700;letter-spacing:-.03em;line-height:1.1;padding:0 6px 6px 4px;display:inline-block;background:linear-gradient(160deg,#ffffff 0%,#bdbdbd 28%,#f2f2f2 44%,#7c7c7c 62%,#e6e6e6 80%,#9a9a9a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgba(0,0,0,.6)) drop-shadow(0 -1px 0 rgba(255,255,255,.25))}
+.coin .cf{transform:translateZ(8px)}.coin .cb{transform:rotateY(180deg) translateZ(8px)}
+.coinw:hover .coin{animation-duration:1.8s}
+@keyframes coinsheen{0%{background-position:120% 0}50%{background-position:-20% 0}100%{background-position:120% 0}}
+@keyframes coinspin{to{transform:rotateY(360deg)}}
+@media(prefers-reduced-motion:reduce){.coin{animation:none}}
+@media(max-width:900px){footer .w .cols{grid-template-columns:1fr 1fr}.coinw{grid-column:1/-1;justify-content:flex-start;height:150px}}
 @media(max-width:360px){h1,h2,h3{overflow-wrap:break-word}section.ind .g h3{font-size:13px}.tg span{white-space:normal}}
 @media(pointer:coarse){nav .l a,nav .r a{display:inline-flex;align-items:center;min-height:44px}footer ul{gap:0}footer ul a{display:inline-flex;align-items:center;min-height:40px}.bc a{display:inline-flex;align-items:center;min-height:40px}}
 </style>
@@ -452,6 +465,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:var(
 <div><h4>Work</h4><ul><li><a href="/work/">All work</a></li><li><a href="/press/">Press coverage</a></li><li><a href="/websites/">Websites</a></li><li><a href="/blog/">Blog</a></li><li><a href="/resources/">Resources</a></li></ul></div>
 <div><h4>Services</h4><ul id="fsv"><li><a href="/services/consultation/">Marketing Consultation &amp; Strategy</a></li><li><a href="/services/branding/">Branding &amp; Packaging Design</a></li><li><a href="/services/web/">Website Design &amp; Development</a></li><li><a href="/services/seo/">SEO &amp; AI Search Optimization</a></li><li><a href="/services/performance/">Performance Marketing (Meta &amp; Google Ads)</a></li><li><a href="/services/pr/">Digital PR &amp; Media Coverage</a></li><li><a href="/services/social/">Social Media Marketing &amp; Content Creation</a></li><li><a href="/services/video/">Video Production, Reels &amp; Motion Design</a></li></ul></div>
 <div><h4>Talk to us</h4><ul><li>WhatsApp</li><li style="color:#fff;font-size:18px">+91 78785 84866</li><li style="margin-top:14px">Brand Buzzer, C-6, Vidhan Sabha Rd, Lalkothi, Jaipur 302015</li><li style="margin-top:14px">Serving India · USA · Global</li></ul></div>
+<div class="coinw" aria-hidden="true"><div class="coin"><i style="transform:translateZ(-7px)"></i><i style="transform:translateZ(-6px)"></i><i style="transform:translateZ(-5px)"></i><i style="transform:translateZ(-4px)"></i><i style="transform:translateZ(-3px)"></i><i style="transform:translateZ(-2px)"></i><i style="transform:translateZ(-1px)"></i><i style="transform:translateZ(0px)"></i><i style="transform:translateZ(1px)"></i><i style="transform:translateZ(2px)"></i><i style="transform:translateZ(3px)"></i><i style="transform:translateZ(4px)"></i><i style="transform:translateZ(5px)"></i><i style="transform:translateZ(6px)"></i><i style="transform:translateZ(7px)"></i><b class="cf"><span>bb</span></b><b class="cb"><span>bb</span></b></div></div>
 </div>
 <div class="fb"><span>brandbuzzer | 2026. All rights reserved · India · USA · Global</span><span>Designed &amp; built by Brand Buzzer</span></div>
 </div></footer>

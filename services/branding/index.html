@@ -859,7 +859,7 @@ ${more.length?`<section class="sec"><div class="w"><p class="kk">More work</p><h
 /* ---------- lead-gated downloads ---------- */
 // Set this to your backend URL (e.g. https://api.yourdomain.com/leads) to receive every lead as JSON:
 // {name,email,mobile,company,resource,page,ts}. Leave empty to only unlock downloads on this device.
-const LEAD_ENDPOINT='';
+const LEAD_ENDPOINT='https://script.google.com/macros/s/AKfycbwr203pjlmuc2hsiTG3VHy4Y1THhBEf_zds2yvomtF5U1cz_O3L5yjwtqyM7L_egBzbVg/exec';
 const DLN={"website-launch-seo-checklist-printable":"Website launch SEO checklist (printable)","digital-marketing-glossary":"Digital marketing glossary"};
 const dlName=id=>RESI[id]?RESI[id].t:(DLN[id]||'Resource');
 const getLead=()=>{try{return JSON.parse(localStorage.getItem('bb_lead')||'null')}catch(e){return null}};
@@ -868,7 +868,7 @@ let DLC=null;try{window.claude?.use?.('downloads').then(x=>DLC=x).catch(()=>{})}
 const doDl=async id=>{const fn=`Brand-Buzzer-${id}.pdf`,url=`downloads/${id}.pdf`;
  if(DLC){try{const r=await fetch(url),bl=await r.blob();await DLC.save({filename:fn,data:bl});return}catch(e){}}
  const a=document.createElement('a');a.href=url;a.download=fn;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
-const sendLead=async l=>{if(!LEAD_ENDPOINT)return;try{await fetch(LEAD_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(l),keepalive:true})}catch(e){}};
+const sendLead=async l=>{if(!LEAD_ENDPOINT)return;try{await fetch(LEAD_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(l),keepalive:true})}catch(e){}};
 const gm=document.createElement('div');gm.className='gm';gm.hidden=true;gm.innerHTML=`<div class="gbox" role="dialog" aria-modal="true" aria-labelledby="g-h"><button type="button" class="gx" aria-label="Close">×</button>
 <p class="kk">Free download</p><h3 id="g-h">Get the PDF</h3><p class="gr2" id="g-r"></p>
 <form id="g-f" novalidate><label>Full name<input id="g-n" autocomplete="name" required></label>

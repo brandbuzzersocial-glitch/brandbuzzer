@@ -94,6 +94,7 @@ h1,h2,h3{margin:0;font-weight:500;line-height:1.05;letter-spacing:-.03em;text-wr
 
 html{overflow-x:clip}.cg{overflow:clip}
 @media(max-width:560px){section.ind .g a{padding:16px}section.ind .g h3{font-size:clamp(14px,4.2vw,18px);letter-spacing:-.02em}}
+.ph .lr{display:flex;flex-direction:column;justify-content:space-between;align-self:stretch;gap:28px}.ph .clogo{width:min(80%,440px);height:auto;margin:auto}@media(max-width:900px){.ph .clogo{align-self:flex-start;width:min(70%,260px)}}
 @media(max-width:360px){h1,h2,h3{overflow-wrap:break-word}section.ind .g h3{font-size:13px}.tg span{white-space:normal}}
 @media(pointer:coarse){nav .l a,nav .r a{display:inline-flex;align-items:center;min-height:44px}footer ul{gap:0}footer ul a{display:inline-flex;align-items:center;min-height:40px}.bc a{display:inline-flex;align-items:center;min-height:40px}}
 </style>
@@ -684,7 +685,7 @@ const caseCard=id=>{const c=byId[id],st=STATS[id]||[],ims=cov(id)?[cov(id)]:c.im
 const ctaB=`<section class="cta"><div class="w"><h2>Ready to be the brand people talk about?</h2><a class="arw" href="#contact">Start a project</a></div></section>`;
 const pressH=()=>`<div class="pgrid">${D.press.map(g=>{const seen={};return `<div class="pb"><h3>${E(g.client)}<small>${g.links.length} features</small></h3><div>${g.links.map(l=>{seen[l.p]=(seen[l.p]||0)+1;return `<a href="${E(l.u)}" target="_blank" rel="noopener">${E(l.p)}${seen[l.p]>1?' ('+seen[l.p]+')':''} ↗</a>`}).join('')}</div></div>`}).join('')}</div>`;
 const webH=()=>`<div class="wl" style="border-top:1px solid #262626">${WEB.map(([n,d,u])=>`<a href="${u}" target="_blank" rel="noopener"><b>${E(n)}</b><span>${E(d)}</span><em>${E(u.replace(/^https:\/\//,''))} ↗</em></a>`).join('')}</div>`;
-const head=(bc,t,p,s,hero)=>`<section class="ph"><div class="w"><div class="bc"><a href="#home">Home</a> / ${bc}</div><h1>${t}</h1><div class="lead"><p>${p}</p><p class="s">${s}</p></div></div></section>${hero?`<div class="phi">${hero.map(x=>`<img decoding="async" src="${img(x)}" alt="${t.replace(/<[^>]+>/g,' ').replace(/\.$/,'')} work sample" loading="lazy">`).join('')}</div>`:''}`;
+const head=(bc,t,p,s,hero,logo)=>`<section class="ph"><div class="w"><div class="bc"><a href="#home">Home</a> / ${bc}</div><h1>${t}</h1><div class="lead"><p>${p}</p>${logo?`<div class="lr"><img class="clogo" src="${logo[0]}" alt="${logo[1]} logo" width="600" height="174"><p class="s">${s}</p></div>`:`<p class="s">${s}</p>`}</div></div></section>${hero?`<div class="phi">${hero.map(x=>`<img decoding="async" src="${img(x)}" alt="${t.replace(/<[^>]+>/g,' ').replace(/\.$/,'')} work sample" loading="lazy">`).join('')}</div>`:''}`;
 
 const FEAT=`<section class="sec feat"><div class="w"><p class="kk">Packaging · Big Bang Chinese</p><div class="g"><div><h2>A punchline at the bottom of the tray.</h2>
 <p>For Big Bang Chinese we designed a red paper boat tray that tells a story in three parts. <b>The front</b> carries the logo. <b>The sides</b> warn: “Caution: seriously hot.”</p>
@@ -848,10 +849,11 @@ const blogPost=r=>{const more=ALLPOSTS.filter(x=>x.id!==r.id).slice(0,3);return 
 const SVBYSVC={};SV.forEach(s=>{SVBYSVC[s.svc]=s;SVBYSVC[s.n]=s});
 const caseSvcs=p=>{const out=SV.filter(s=>s.cases.includes(p.id)||s.work.includes(p.id));if(p.svc&&SVBYSVC[p.svc]&&!out.includes(SVBYSVC[p.svc]))out.unshift(SVBYSVC[p.svc]);return out};
 const FULLDESC=FULLD0;
+const CLOGO={"skyva-cs":"img/skyva-logo.svg"};
 const casePage=p=>{const nm=p.id==='ind-wine-cs'?'Indë Wine':p.name;const isCase=D.cases.includes(p);const st=STATS[p.id]||[];const svs=caseSvcs(p);
 const media=(cov(p.id)?[cov(p.id),...p.imgs]:p.imgs);
 const more=[...D.cases,...D.projects].filter(x=>x.id!==p.id).slice(0,40).filter(x=>caseSvcs(x).some(s=>svs.includes(s))).slice(0,3);
-return head(`<a href="#work">Work</a> / ${E(nm)}`,`${E(nm)}${isCase?' case study':''}.`,E(FULLDESC[p.id]||p.desc),E((isCase?'Case study · ':'')+p.kind),null)+
+return head(`<a href="#work">Work</a> / ${E(nm)}`,`${E(nm)}${isCase?' case study':''}.`,E(FULLDESC[p.id]||p.desc),E((isCase?'Case study · ':'')+p.kind),null,CLOGO[p.id]?[CLOGO[p.id],E(nm)]:null)+
 `<section class="sec"><div class="w">${st.length?`<div class="cst">${st.map(s=>`<div><b>${E(s[0])}</b><span>${E(s[1])}</span></div>`).join('')}</div>`:''}
 <p class="kk">The work</p><h2>${E(nm)}: ${E(p.kind)}.</h2><div class="cgal">${media.map((x,i)=>x.endsWith('.mp4')?`<video src="${x}" poster="${x.replace(/\.mp4$/,'.jpg')}" controls muted playsinline preload="none" aria-label="${E(nm)} video ${i+1}"></video>`:`<img decoding="async" loading="${i<3?'eager':'lazy'}" src="${x}" alt="${E(nm)} ${E(p.kind)} by Brand Buzzer, image ${i+1}">`).join('')}</div></div></section>
 ${svs.length?`<section class="sec"><div class="w"><p class="kk">Services on this project</p><h2>What we delivered.</h2><ul class="sl">${svs.map((s,i)=>`<li><a href="#service-${s.id}" style="--i:${i}"><span class="n">${i+1}</span><h3>${E(s.n)}<span class="hk">${E(s.hook)}</span></h3><span class="go">Explore ↗</span></a></li>`).join('')}</ul></div></section>`:''}

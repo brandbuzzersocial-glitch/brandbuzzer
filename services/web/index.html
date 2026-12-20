@@ -732,7 +732,7 @@ resources:['Marketing Resources, Guides & Free Tools | Brand Buzzer','Free digit
 websites:['Website Design Portfolio: 50+ Sites Built | Brand Buzzer','50+ websites designed and developed by Brand Buzzer for hotels, SaaS, manufacturers, retail and personal brands. See live client sites.']};
 const setMeta=h=>{let m=META[h];if(!m&&h.startsWith('blog-')){const r=BLOGI[h.slice(5)];if(r)m=[`${r.t} | Brand Buzzer`,r.ex]}if(!m&&h.startsWith('resource-')){const r=RESI[h.slice(9)];if(r)m=[`${r.t} | Brand Buzzer`,r.ex]}if(!m&&h.startsWith('service-')){const s=SV.find(x=>'service-'+x.id===h);if(s)m=[`${s.n} Agency | Brand Buzzer`,s.lead.length>158?s.lead.slice(0,s.lead.lastIndexOf(' ',155))+'…':s.lead]}if(!m&&h.startsWith('case-')){const p=byId[h.slice(5)];if(p){const nm=p.id==='ind-wine-cs'?'Indë Wine':p.name;const isC=D.cases.includes(p);const ds=(FULLDESC[p.id]||p.desc);m=[`${nm} ${isC?'Case Study':'Project'}: ${p.kind.split(' · ')[0]} | Brand Buzzer`,ds.length>158?ds.slice(0,ds.lastIndexOf(' ',155))+'…':ds]}}if(!m)m=META.home;document.title=m[0];let d=document.querySelector('meta[name=description]');if(d)d.setAttribute('content',m[1]);const url=SITE+(isRoute(h)?H2P(h):'/');const sm=(s,v)=>{const e=document.querySelector(s);if(e)e.setAttribute(s.startsWith('link')?'href':'content',v)};sm('link[rel=canonical]',url);sm('meta[property="og:url"]',url);sm('meta[property="og:title"]',m[0]);sm('meta[property="og:description"]',m[1]);sm('meta[name="twitter:title"]',m[0]);
 let im=null,ld=null;const crumbs=[['Home','/']];const org={"@type":"Organization","name":"Brand Buzzer","url":SITE+'/'};
-if(h.startsWith('blog-')||h.startsWith('resource-')){const r=h.startsWith('blog-')?BLOGI[h.slice(5)]:RESI[h.slice(9)];if(r){im=SITE+'/'+img(r.im);crumbs.push(h.startsWith('blog-')?['Blog','/blog/']:['Resources','/resources/'],[r.t,H2P(h)]);ld={"@context":"https://schema.org","@type":"BlogPosting","headline":r.t,"description":r.ex,"image":im,"datePublished":"2026-12-01","dateModified":"2026-12-18","author":org,"publisher":{...org,"logo":{"@type":"ImageObject","url":SITE+'/img/cover-bbc.webp'}},"mainEntityOfPage":url,"articleSection":r.cat}}}
+if(h.startsWith('blog-')||h.startsWith('resource-')){const r=h.startsWith('blog-')?BLOGI[h.slice(5)]:RESI[h.slice(9)];if(r){im=SITE+'/'+img(r.im);crumbs.push(h.startsWith('blog-')?['Blog','/blog/']:['Resources','/resources/'],[r.t,H2P(h)]);ld={"@context":"https://schema.org","@type":"BlogPosting","headline":r.t,"description":r.ex,"image":im,"datePublished":r.dp||"2026-12-01","dateModified":r.dp||"2026-12-18","author":org,"publisher":{...org,"logo":{"@type":"ImageObject","url":SITE+'/img/cover-bbc.webp'}},"mainEntityOfPage":url,"articleSection":r.cat}}}
 else if(h.startsWith('case-')){const p=byId[h.slice(5)];if(p){const nm=p.id==='ind-wine-cs'?'Indë Wine':p.name;im=SITE+'/'+(cov(p.id)||pic(p)||'img/cover-bbc.webp');crumbs.push(['Work','/work/'],[nm,H2P(h)]);ld={"@context":"https://schema.org","@type":"CreativeWork","name":nm+' – '+p.kind,"description":(FULLDESC[p.id]||p.desc),"image":im,"creator":org,"url":url,"inLanguage":"en"}}}
 else if(h.startsWith('service-')){const s=SVI[h.slice(8)];if(s){crumbs.push(['Services','/services/'],[s.n,H2P(h)]);ld={"@context":"https://schema.org","@type":"Service","name":s.n,"description":s.lead,"provider":{"@type":"ProfessionalService","name":"Brand Buzzer","url":SITE+'/',"telephone":"+91-7878584866"},"areaServed":["India","United States","Worldwide"],"url":url}}}
 else if(isRoute(h)&&h!=='home'){crumbs.push([m[0].split(' | ')[0],H2P(h)])}
@@ -805,6 +805,71 @@ const resInit=()=>{const f=n=>isFinite(n)?n:0,money=n=>'₹'+Math.round(n).toLoc
 
 /* ---------- blog ---------- */
 const BLOG=[
+{id:"how-to-choose-a-meta-ads-agency",cat:"Performance Marketing",date:"Dec 2026",t:"How to choose a Meta Ads agency: 10 questions",ex:"Ten questions to ask before you hire a Meta Ads agency: account ownership, tracking, creative, testing, reporting and fees, plus the red flags to avoid.",im:"blog-google-ads-vs-meta-ads",min:7,dp:"2026-12-20T09:00:00+05:30",body:`<p><b>Short answer:</b> choose a Meta Ads agency that judges your ads by profit, not just platform ROAS; that tests new creative every month; that sets up tracking properly before it scales spend; and that keeps the ad account in your name. Ask the ten questions below before you sign. A vague answer to any of them is a no.</p>
+<p>Hiring a Meta Ads agency is easy. Hiring one that actually grows your business is harder. Most agencies can launch a Facebook or Instagram campaign. Far fewer can tell you, in plain words, whether it made you money.</p>
+<p>This guide is for founders and marketing managers in India, the UK, the US, the UAE or anywhere else who are about to hand their Meta ads to someone else.</p>
+<h2>What a Meta Ads agency should actually do</h2>
+<p>A good Meta Ads agency does more than press "boost". The job usually covers:</p>
+<ul>
+<li><b>Strategy:</b> which products, offers and audiences to push, and how much to spend.</li>
+<li><b>Tracking:</b> making sure Meta records the sales and leads that really happen.</li>
+<li><b>Creative:</b> writing, designing and editing the ads, or briefing the people who do.</li>
+<li><b>Testing:</b> running structured tests so you learn what works, not just what got lucky.</li>
+<li><b>Reporting:</b> telling you what happened, why, and what changes next.</li>
+</ul>
+<p>If an agency only offers the middle of that list, you'll end up doing the rest yourself.</p>
+<h2>10 questions to ask before you hire</h2>
+<h3>1. Whose name is on the ad account?</h3>
+<p>Your business should own the Business Portfolio, the ad account, the pixel, the Facebook Page and the Instagram account. The agency gets partner access. If you part ways, you keep years of data and history. An agency that insists on running ads from its own account is a red flag.</p>
+<h3>2. What do you optimise for?</h3>
+<p>The right answer is profit or qualified leads, not "ROAS" on its own. A 4x ROAS can still lose money if your margins are thin. Ask how they work out your break-even point. We explain why in <a href="/blog/roas-is-not-the-goal/">ROAS is not the goal. Profit is.</a></p>
+<h3>3. How will you set up tracking?</h3>
+<p>Ask whether they use the Meta Pixel together with the Conversions API, which sends events from your server so fewer conversions go missing. Ask how they check that purchases or leads in Events Manager match your real orders or CRM. For lead generation, ask how lead quality gets fed back so Meta can learn what a good lead looks like.</p>
+<h3>4. Who makes the creative, and how often?</h3>
+<p>On Meta, creative does much of the targeting work. The ad itself decides who stops scrolling. Ask how many new ad concepts you'll get each month, in which formats (Reels, static images, carousels, creator-style video) and who writes them. "We'll use whatever you send us" is not a creative plan. Our view on raw, creator-style ads is in <a href="/blog/ugc-ads-beat-polished/">Why messy UGC often beats your polished ad</a>.</p>
+<h3>5. How do you test?</h3>
+<p>Good testing changes one thing at a time: the hook, the offer or the format. It gives each test enough budget and time to mean something, and it decides in advance what counts as a winner. Ask for an example of a test plan.</p>
+<h3>6. What happens in the first 30 days?</h3>
+<p>Expect an audit of your account and tracking, fixes, a simpler campaign structure, a first batch of creative and an agreed baseline. Be wary of anyone promising big results in week one. New campaigns need time to gather data.</p>
+<h3>7. How will you structure campaigns?</h3>
+<p>Many small budgets spread across dozens of ad sets usually learn slowly. Ask how they keep the account simple, when they use automated options such as Advantage+ campaigns, and when they keep manual control.</p>
+<h3>8. What will you need from us?</h3>
+<p>A good agency asks for your margins, best-selling products, stock levels, seasonal dates and honest feedback from your sales team. It also needs quick approvals. If they ask for nothing, they plan to guess.</p>
+<h3>9. How will you report, and how often?</h3>
+<p>A short weekly update and a deeper monthly review is a common rhythm. The report should show spend, cost per purchase or lead, new customers, revenue and what's changing next. Likes, reach and impressions are context, not results.</p>
+<h3>10. What's in the contract?</h3>
+<p>Check the fee model, minimum term, notice period, who pays for creative production and who owns the ads made for you. Ad spend should be billed by Meta directly to your card or account, not marked up by the agency.</p>
+<h2>Red flags to watch for</h2>
+<ul>
+<li>Guaranteed ROAS, sales or follower numbers.</li>
+<li>No access to your own ad account.</li>
+<li>Reports full of reach and likes, with no sales or lead numbers.</li>
+<li>No creative plan beyond "send us some photos".</li>
+<li>Daily changes to every campaign, with no testing logic.</li>
+<li>The same report template for every client, whatever their business.</li>
+</ul>
+<h2>Meta Ads agency fee models compared</h2>
+<ul>
+<li><b>Fixed monthly retainer:</b> a set fee for an agreed scope. Works well when spend is steady and the scope is clear. Watch out for scope creep, or too little work for the fee.</li>
+<li><b>Percentage of ad spend:</b> the fee rises and falls with your budget. Works well when budgets change a lot month to month. Watch out for an incentive to spend more, not better.</li>
+<li><b>Retainer plus performance bonus:</b> a base fee plus a bonus on agreed results. Works well when tracking is reliable and goals are clear. Watch out for disputes over how results are measured.</li>
+</ul>
+<p>There is no single right model. What matters is that the scope, the deliverables and the measure of success are written down.</p>
+<h2>If you're in a regulated category</h2>
+<p>Real estate, finance, jobs, healthcare and education ads come with extra rules. Meta has special ad categories, such as housing, employment and credit or financial products, that limit targeting options in many countries. Health and education claims must follow Meta's Advertising Standards. Ask the agency how they handle your category before launch, and check Meta's current policies for each country you advertise in.</p>
+<h2>Does it matter where the agency is based?</h2>
+<p>Less than you might think, if the agency is set up to work across borders. Brands in the UK, US and UAE often hire agencies in India for strong creative and media buying skills. Ask about overlapping working hours, response times, who your day-to-day contact is, and how billing works in your currency. You can see how we run paid media on our <a href="/services/performance/">performance marketing page</a>.</p>
+<h2>FAQs</h2>
+<h3>How much does a Meta Ads agency cost?</h3>
+<p>It depends on your ad spend, how much creative you need and how many markets you run in. Most agencies charge a monthly retainer, a percentage of ad spend, or a mix. Your ad spend is paid to Meta separately, so always compare quotes on the same scope.</p>
+<h3>How long before Meta Ads show results?</h3>
+<p>The first few weeks usually go on tracking fixes and early tests. Judge an agency on a full test cycle, often two to three months, not on the first week. Clear early signs, like better tracking and more useful tests, should show up sooner.</p>
+<h3>Should I hire a Meta Ads agency or a freelance media buyer?</h3>
+<p>A freelancer can be a good fit for a single account with modest spend. An agency usually brings creative, strategy, tracking and backup cover under one roof. Ask either one the same ten questions above.</p>
+<h3>Can a Meta Ads agency also run my Google Ads?</h3>
+<p>Many can, and running both together makes budget decisions easier. Search ads catch people already looking; Meta creates demand in people who weren't. Our guide to <a href="/resources/google-ads-vs-meta-ads/">Google Ads vs Meta Ads</a> explains when to use each.</p>
+<h2>Talk to Brand Buzzer</h2>
+<p>Brand Buzzer runs Meta and Google Ads for brands in India, the UK, the US, the UAE and beyond, with strategy, creative and tracking handled by one team. Call or WhatsApp +91 78785 84866, or <a href="/#contact">send us your brief</a>.</p>`},
 {id:"roas-is-not-the-goal",cat:"Performance Marketing",date:"Dec 2026",t:"ROAS is not the goal. Profit is.",ex:"A 4x ROAS can still lose money, and a 1.5x ROAS can be the best campaign you run. Here’s the metric stack we actually optimise for.",im:"blog-roas-is-not-the-goal",min:5,body:`<p>Return on ad spend is the most quoted number in performance marketing, and one of the most misunderstood. ROAS tells you how much revenue the ads platform attributes to your spend. It says nothing about margin, returns, repeat purchase or the sales that would have happened anyway.</p>
 <h2>Start with break-even ROAS</h2><p>Your break-even ROAS is <b>1 ÷ your profit margin before ad costs</b>. At a 40% margin, you need a 2.5x ROAS just to stand still. Anything below that loses money on the first order, however good the dashboard looks. (Our <a href="#resources">free calculator</a> does the maths.)</p>
 <h2>Then zoom out to blended numbers</h2><ul><li><b>MER (marketing efficiency ratio):</b> total revenue ÷ total marketing spend. It ignores attribution fights and shows whether the whole engine is working.</li><li><b>Blended CAC:</b> total marketing spend ÷ new customers. Platform CAC flatters itself; blended CAC doesn’t.</li><li><b>Contribution margin:</b> revenue minus product cost, shipping, payment fees and ad spend. This is the number that pays salaries.</li></ul>

@@ -4,8 +4,9 @@ D=os.environ.get('BB_OUT','dist');S='https://www.brandbuzzersocial.com'
 R=json.load(open(f'{D}/routes.json'));P=json.load(open(f'{D}/posts.json'))
 pri=lambda l:'1.0' if l==S+'/' else ('0.9' if l.count('/')==4 else '0.7')
 x=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
+LASTMOD={S+'/blog/':'2026-12-24',S+'/blog/performance-marketing-kpis/':'2026-12-24'}
 for r in R:
-    x.append(f'<url><loc>{r["loc"]}</loc><lastmod>2026-12-18</lastmod><changefreq>{"weekly" if "/blog" in r["loc"] or r["loc"]==S+"/" else "monthly"}</changefreq><priority>{pri(r["loc"])}</priority><image:image><image:loc>{r["img"]}</image:loc></image:image></url>')
+    x.append(f'<url><loc>{r["loc"]}</loc><lastmod>{LASTMOD.get(r["loc"],"2026-12-18")}</lastmod><changefreq>{"weekly" if "/blog" in r["loc"] or r["loc"]==S+"/" else "monthly"}</changefreq><priority>{pri(r["loc"])}</priority><image:image><image:loc>{r["img"]}</image:loc></image:image></url>')
 x.append('</urlset>');open(f'{D}/sitemap.xml','w').write('\n'.join(x))
 open(f'{D}/robots.txt','w').write(f'User-agent: *\nAllow: /\n\nSitemap: {S}/sitemap.xml\n')
 it=''.join(f'<item><title>{html.escape(p["t"])}</title><link>{S}/{p["k"]}/{p["id"]}/</link><guid>{S}/{p["k"]}/{p["id"]}/</guid><category>{html.escape(p["cat"])}</category><description>{html.escape(p["ex"])}</description><pubDate>Tue, 01 Dec 2026 09:00:00 +0530</pubDate></item>' for p in P)

@@ -543,7 +543,7 @@ press:['Press Coverage & Digital PR Results | Brand Buzzer','1000+ press feature
 blog:['Marketing Blog: Ads, SEO, Branding & Content | Brand Buzzer','Marketing, decoded: teardowns, frameworks and lessons on performance marketing, SEO and AI search, branding, content and web design from Brand Buzzer.'],
 resources:['Marketing Resources, Guides & Free Tools | Brand Buzzer','Free digital marketing guides, ROAS and ad metric calculators, a website launch SEO checklist and a marketing glossary from Brand Buzzer.'],
 websites:['Website Design Portfolio: 50+ Sites Built | Brand Buzzer','50+ websites designed and developed by Brand Buzzer for hotels, SaaS, manufacturers, retail and personal brands. See live client sites.']};
-const setMeta=h=>{let m=META[h];if(!m&&h.startsWith('blog-')){const r=BLOGI[h.slice(5)];if(r)m=[`${r.t} | Brand Buzzer`,r.ex]}if(!m&&h.startsWith('resource-')){const r=RESI[h.slice(9)];if(r)m=[`${r.t} | Brand Buzzer`,r.ex]}if(!m&&h.startsWith('service-')){const s=SV.find(x=>'service-'+x.id===h);if(s)m=[s.st||`${s.n} Agency | Brand Buzzer`,s.sd||(s.lead.length>158?s.lead.slice(0,s.lead.lastIndexOf(' ',155))+'…':s.lead)]}if(!m&&h.startsWith('case-')){const p=byId[h.slice(5)];if(p){const nm=p.id==='ind-wine-cs'?'Indë Wine':p.name;const isC=D.cases.includes(p);const ds=(FULLDESC[p.id]||p.desc);m=[`${nm} ${isC?'Case Study':'Project'}: ${p.kind.split(' · ')[0]} | Brand Buzzer`,ds.length>158?ds.slice(0,ds.lastIndexOf(' ',155))+'…':ds]}}if(!m)m=META.home;document.title=m[0];let d=document.querySelector('meta[name=description]');if(d)d.setAttribute('content',m[1]);const url=SITE+(isRoute(h)?H2P(h):'/');const sm=(s,v)=>{const e=document.querySelector(s);if(e)e.setAttribute(s.startsWith('link')?'href':'content',v)};sm('link[rel=canonical]',url);sm('meta[property="og:url"]',url);sm('meta[property="og:title"]',m[0]);sm('meta[property="og:description"]',m[1]);sm('meta[name="twitter:title"]',m[0]);
+const setMeta=h=>{let m=META[h];if(!m&&h.startsWith('blog-')){const r=BLOGI[h.slice(5)];if(r)m=[r.st||`${r.t} | Brand Buzzer`,r.ex]}if(!m&&h.startsWith('resource-')){const r=RESI[h.slice(9)];if(r)m=[`${r.t} | Brand Buzzer`,r.ex]}if(!m&&h.startsWith('service-')){const s=SV.find(x=>'service-'+x.id===h);if(s)m=[s.st||`${s.n} Agency | Brand Buzzer`,s.sd||(s.lead.length>158?s.lead.slice(0,s.lead.lastIndexOf(' ',155))+'…':s.lead)]}if(!m&&h.startsWith('case-')){const p=byId[h.slice(5)];if(p){const nm=p.id==='ind-wine-cs'?'Indë Wine':p.name;const isC=D.cases.includes(p);const ds=(FULLDESC[p.id]||p.desc);m=[`${nm} ${isC?'Case Study':'Project'}: ${p.kind.split(' · ')[0]} | Brand Buzzer`,ds.length>158?ds.slice(0,ds.lastIndexOf(' ',155))+'…':ds]}}if(!m)m=META.home;document.title=m[0];let d=document.querySelector('meta[name=description]');if(d)d.setAttribute('content',m[1]);const url=SITE+(isRoute(h)?H2P(h):'/');const sm=(s,v)=>{const e=document.querySelector(s);if(e)e.setAttribute(s.startsWith('link')?'href':'content',v)};sm('link[rel=canonical]',url);sm('meta[property="og:url"]',url);sm('meta[property="og:title"]',m[0]);sm('meta[property="og:description"]',m[1]);sm('meta[name="twitter:title"]',m[0]);
 let im=null,ld=null;const crumbs=[['Home','/']];const org={"@type":"Organization","name":"Brand Buzzer","url":SITE+'/'};
 if(h.startsWith('blog-')||h.startsWith('resource-')){const r=h.startsWith('blog-')?BLOGI[h.slice(5)]:RESI[h.slice(9)];if(r){im=SITE+'/'+img(r.im);crumbs.push(h.startsWith('blog-')?['Blog','/blog/']:['Resources','/resources/'],[r.t,H2P(h)]);ld={"@context":"https://schema.org","@type":"BlogPosting","headline":r.t,"description":r.ex,"image":im,"datePublished":r.dp||"2026-12-01","dateModified":r.dp||"2026-12-18","author":org,"publisher":{...org,"logo":{"@type":"ImageObject","url":SITE+'/img/cover-bbc.webp'}},"mainEntityOfPage":url,"articleSection":r.cat}}}
 else if(h.startsWith('case-')){const p=byId[h.slice(5)];if(p){const nm=p.id==='ind-wine-cs'?'Indë Wine':p.name;im=SITE+'/'+(cov(p.id)||pic(p)||'img/cover-bbc.webp');crumbs.push(['Work','/work/'],[nm,H2P(h)]);ld={"@context":"https://schema.org","@type":"CreativeWork","name":nm+' – '+p.kind,"description":(FULLDESC[p.id]||p.desc),"image":im,"creator":org,"url":url,"inLanguage":"en"}}}
@@ -618,6 +618,87 @@ const resInit=()=>{const f=n=>isFinite(n)?n:0,money=n=>'₹'+Math.round(n).toLoc
 
 /* ---------- blog ---------- */
 const BLOG=[
+{id:"performance-marketing-kpis",cat:"Performance Marketing",date:"Dec 2026",t:"Performance marketing KPIs: the numbers worth watching",st:"Performance marketing KPIs worth watching | Brand Buzzer",ex:"Performance marketing KPIs that matter: CAC against customer value, margin after ad spend and lead-to-customer rate, plus targets and a reporting rhythm.",im:"blog-brand-vs-performance",min:6,dp:"2026-12-24T09:00:00+05:30",body:`<p><b>Short answer:</b> the performance marketing KPIs that matter most are the ones tied to money in the bank: cost per acquisition against what a customer is worth, contribution margin after ad spend, and the rate at which leads turn into paying customers. Platform numbers like clicks, CTR and reported ROAS are useful for diagnosis, but they're not the goal. Pick one north-star number, a few supporting ones, and review them on a fixed rhythm.</p>
+<p>Most ad reports are long. Most of what's in them doesn't change a decision. This guide sorts the numbers into three layers, so founders and marketing managers know which ones to judge an agency on and which ones to leave to the people running the account.</p>
+<h2>Why most ad reports measure the wrong thing</h2>
+<p>Ad platforms report on what they can see. Meta sees a click and a pixel fire. Google sees a search, a click and a conversion tag. Neither sees your refunds, your margins, your sales team's follow-up or the customer who came back three months later.</p>
+<p>So the platform's version of success and yours can drift apart. A campaign can show a strong ROAS while the business loses money on every order once shipping, discounts and returns are counted. We cover that gap in <a href="/blog/roas-is-not-the-goal/">why ROAS is not the goal</a>.</p>
+<p>The fix isn't to ignore platform data. It's to put it in its place: below the business numbers, not above them.</p>
+<h2>The three layers of performance marketing KPIs</h2>
+<h3>Layer 1: business KPIs (judge the work on these)</h3>
+<p>These are the numbers a founder should see every month, on one page.</p>
+<ul>
+<li><b>Customer acquisition cost (CAC):</b> total paid media spend, plus fees and creative costs, divided by new paying customers. Not leads. Customers.</li>
+<li><b>Contribution margin after ad spend:</b> revenue minus product costs, shipping, payment fees, returns and ad spend. If this is positive and growing, the ads are working.</li>
+<li><b>CAC against customer value:</b> compare what you pay to win a customer with what that customer is worth over their first order, or their first year if people buy again.</li>
+<li><b>Revenue or qualified pipeline from paid channels:</b> for lead-led businesses, the value of opportunities your sales team accepts, not the raw lead count.</li>
+</ul>
+<h3>Layer 2: funnel KPIs (find the leak)</h3>
+<p>When a business KPI moves the wrong way, these tell you where.</p>
+<ul>
+<li><b>Cost per qualified lead</b> (not cost per form fill)</li>
+<li><b>Lead-to-customer rate</b>, ideally by campaign and by source</li>
+<li><b>Landing page conversion rate</b></li>
+<li><b>Add-to-cart, checkout and purchase rates</b> for e-commerce</li>
+<li><b>Speed to first response</b>: how fast a lead hears back. For many service businesses this moves results more than any bid change.</li>
+</ul>
+<h3>Layer 3: platform KPIs (diagnose the ads)</h3>
+<p>These belong to the person running the account. They explain why something happened.</p>
+<ul>
+<li>Click-through rate, cost per click and cost per thousand impressions</li>
+<li>Hook rate and hold rate on video ads</li>
+<li>Frequency, to spot audience fatigue</li>
+<li>Search impression share and search terms on Google Ads</li>
+<li>Platform-reported conversions and ROAS</li>
+</ul>
+<p>Useful? Yes. A reason to celebrate on their own? No. A cheaper click that brings worse leads is not a win.</p>
+<h2>Choosing one north-star number</h2>
+<p>Every account needs one number everyone agrees on. It depends on how you make money.</p>
+<ul>
+<li><b>D2C or e-commerce:</b> north star = contribution margin after ad spend. Supporting: CAC, new-customer revenue, checkout rate.</li>
+<li><b>Lead-led services (clinics, real estate, education):</b> north star = cost per paying customer. Supporting: cost per qualified lead, lead-to-customer rate, response time.</li>
+<li><b>B2B or SaaS:</b> north star = cost per qualified opportunity. Supporting: pipeline value, demo-to-close rate, sales cycle length.</li>
+<li><b>Hotels and venues:</b> north star = direct booking revenue against spend. Supporting: cost per enquiry, enquiry-to-booking rate.</li>
+<li><b>Agencies outsourcing ad delivery:</b> north star = the end client's agreed KPI, reported under your own brand.</li>
+</ul>
+<p>If your team can't agree on the north star, that's the first problem to solve. Agencies can only optimise for what you define.</p>
+<h2>How to set targets you can trust</h2>
+<p>Targets should come from your numbers, not from an industry average you read somewhere.</p>
+<ol>
+<li><b>Work out what a customer is worth.</b> Average order value, gross margin and how often people buy again.</li>
+<li><b>Decide the most you can pay to win one.</b> That's your break-even CAC. Your target sits below it.</li>
+<li><b>Translate it down the funnel.</b> If one in five qualified leads becomes a customer, your target cost per qualified lead is a fifth of your target CAC.</li>
+<li><b>Leave room for testing.</b> New campaigns cost more while they learn. Judge tests on a stopping rule, not on day-three results.</li>
+</ol>
+<p>Our guide on <a href="/blog/performance-marketing-budget/">setting a performance marketing budget</a> walks through the same maths from the budget side.</p>
+<h2>Tracking that makes the numbers honest</h2>
+<p>KPIs are only as good as the data behind them. Before you judge any campaign, check:</p>
+<ul>
+<li>Conversion events fire once, on the real outcome (a purchase, a booked call), not on page views</li>
+<li>Meta's Conversions API and Google's enhanced conversions are set up where your platform allows it</li>
+<li>Phone calls and WhatsApp clicks are tracked if leads come that way</li>
+<li>Offline results (sales closed by your team) are fed back to the platforms where possible</li>
+<li>UTM tags are consistent, so your analytics and CRM can attribute sales by campaign</li>
+</ul>
+<p>Remember privacy rules and consent requirements in each market you advertise in, and that ads in regulated categories such as health, finance, housing and education must follow each ad platform's policies.</p>
+<h2>A simple reporting rhythm</h2>
+<ul>
+<li><b>Weekly:</b> platform and funnel KPIs. Is anything broken? Is spend pacing to plan? Which tests have reached an answer?</li>
+<li><b>Monthly:</b> business KPIs on one page, with a short written summary: what we learned, what we changed, what we'll test next.</li>
+<li><b>Quarterly:</b> revisit customer value, margins and targets. Prices change. So should the targets.</li>
+</ul>
+<p>A good report answers three questions in plain words: what happened, why, and what we'll do about it.</p>
+<h2>FAQs</h2>
+<h3>What is the most important KPI in performance marketing?</h3>
+<p>For most businesses, it's customer acquisition cost compared with what a customer is worth, or contribution margin after ad spend for e-commerce. Both tie ad spend to profit. Platform metrics like CTR or ROAS help diagnose problems but shouldn't be the main measure of success.</p>
+<h3>Is ROAS a good KPI?</h3>
+<p>It's a useful signal, but a risky goal. Platform-reported ROAS counts revenue the platform claims credit for and ignores costs like returns, discounts and shipping. Use it alongside margin-based numbers, not instead of them.</p>
+<h3>How often should I review performance marketing KPIs?</h3>
+<p>Check platform and funnel numbers weekly, business KPIs monthly and targets quarterly. Reacting to daily swings usually does more harm than good, because campaigns need time and data to settle.</p>
+<h3>What KPIs should I ask my agency to report?</h3>
+<p>Ask for your north-star number first, then CAC or cost per qualified lead, lead-to-customer rate and spend against plan. Platform metrics can sit in an appendix. Every report should end with what will change next month and why.</p>
+<h2>Get your KPIs and tracking set up properly</h2>
+<p>Brand Buzzer plans and runs Meta, Google, YouTube, TikTok and Microsoft Ads for brands in India, the UK, the US, the UAE and beyond, and reports on the numbers that pay the bills. See our <a href="/services/performance/">performance marketing services</a>, call or WhatsApp +91 78785 84866, or <a href="/#contact">send us your brief</a>.</p>`},
 {id:"performance-marketing-budget",cat:"Performance Marketing",date:"Dec 2026",t:"How to set a performance marketing budget",ex:"How to set a performance marketing budget: work back from customer value, split testing and scaling money, choose channels by intent and review monthly.",im:"blog-roas-is-not-the-goal",min:5,dp:"2026-12-23T09:00:00+05:30",body:`<p><b>Short answer:</b> set your performance marketing budget backwards from what a customer is worth to you, not forwards from what feels affordable. Work out the most you can pay for a sale or a qualified lead, split the money into a testing budget and a scaling budget, and give each test long enough to produce a decision. Then let results, not habit, move the money.</p>
 <p>Most budgets are set the other way round. Someone picks a round number, splits it between Meta and Google, and hopes. This guide walks through a calmer method that works for a local business in Jaipur and for a D2C brand selling into the UK or the US.</p>
 <h2>Step 1: Work out what a customer is worth</h2>

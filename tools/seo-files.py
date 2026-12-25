@@ -4,7 +4,7 @@ D=os.environ.get('BB_OUT','dist');S='https://www.brandbuzzersocial.com'
 R=json.load(open(f'{D}/routes.json'));P=json.load(open(f'{D}/posts.json'))
 pri=lambda l:'1.0' if l==S+'/' else ('0.9' if l.count('/')==4 else '0.7')
 x=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
-LASTMOD={S+'/blog/':'2026-12-24',S+'/blog/performance-marketing-kpis/':'2026-12-24'}
+LASTMOD={S+'/blog/':'2026-12-25',S+'/blog/performance-marketing-kpis/':'2026-12-24',S+'/blog/tiktok-spark-ads/':'2026-12-25',S+'/services/':'2026-12-25',S+'/services/tiktok-ads/':'2026-12-25',S+'/services/performance/':'2026-12-25',S+'/services/white-label-ads/':'2026-12-25'}
 for r in R:
     x.append(f'<url><loc>{r["loc"]}</loc><lastmod>{LASTMOD.get(r["loc"],"2026-12-18")}</lastmod><changefreq>{"weekly" if "/blog" in r["loc"] or r["loc"]==S+"/" else "monthly"}</changefreq><priority>{pri(r["loc"])}</priority><image:image><image:loc>{r["img"]}</image:loc></image:image></url>')
 x.append('</urlset>');open(f'{D}/sitemap.xml','w').write('\n'.join(x))

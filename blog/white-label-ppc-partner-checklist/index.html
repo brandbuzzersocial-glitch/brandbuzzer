@@ -14,6 +14,8 @@
 <meta property="og:url" content="https://www.brandbuzzersocial.com/blog/white-label-ppc-partner-checklist/">
 <link rel="canonical" href="https://www.brandbuzzersocial.com/blog/white-label-ppc-partner-checklist/">
 <meta name="twitter:title" content="Vetting a white-label PPC partner: 12 checks | Brand Buzzer">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://www.brandbuzzersocial.com/img/blog-google-ads-vs-meta-ads.webp">
 <link rel="alternate" type="application/rss+xml" title="Brand Buzzer Blog" href="https://www.brandbuzzersocial.com/blog/feed.xml">
 <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
@@ -655,7 +657,7 @@ if(h.startsWith('blog-')||h.startsWith('resource-')){const r=h.startsWith('blog-
 else if(h.startsWith('case-')){const p=byId[h.slice(5)];if(p){const nm=p.id==='ind-wine-cs'?'Indë Wine':p.name;im=SITE+'/'+(cov(p.id)||pic(p)||'img/cover-bbc.webp');crumbs.push(['Work','/work/'],[nm,H2P(h)]);ld={"@context":"https://schema.org","@type":"CreativeWork","name":nm+' – '+p.kind,"description":(FULLDESC[p.id]||p.desc),"image":im,"creator":org,"url":url,"inLanguage":"en"}}}
 else if(h.startsWith('service-')){const s=SVI[h.slice(8)];if(s){crumbs.push(['Services','/services/'],[s.n,H2P(h)]);ld={"@context":"https://schema.org","@type":"Service","name":s.n,"description":s.lead,"provider":{"@type":"ProfessionalService","@id":SITE+'/#org',"name":"Brand Buzzer","url":SITE+'/',"telephone":"+91-7878584866","address":{"@type":"PostalAddress","streetAddress":"C-6, Vidhan Sabha Rd, Lalkothi","addressLocality":"Jaipur","addressRegion":"Rajasthan","postalCode":"302015","addressCountry":"IN"}},"areaServed":["performance","meta-ads","google-ads","media-buying","global-marketing","white-label-ads","tiktok-ads","microsoft-ads"].includes(s.id)?["India","United Kingdom","United States","United Arab Emirates","Australia","Canada","Worldwide"]:[{"@type":"City","name":"Jaipur"},"India"],"url":url}}}
 else if(isRoute(h)&&h!=='home'){crumbs.push([m[0].split(' | ')[0],H2P(h)])}
-sm('meta[property="og:type"]',(h.startsWith('blog-')||h.startsWith('resource-'))?'article':'website');sm('meta[property="og:image"]',im||SITE+'/img/cover-bbc.webp');sm('meta[name="twitter:image"]',im||SITE+'/img/cover-bbc.webp');
+sm('meta[property="og:type"]',(h.startsWith('blog-')||h.startsWith('resource-'))?'article':'website');sm('meta[property="og:image"]',im||SITE+'/img/og-home.jpg');sm('meta[name="twitter:image"]',im||SITE+'/img/og-home.jpg');
 document.querySelectorAll('script.ldp').forEach(x=>x.remove());const add=o=>{const s=document.createElement('script');s.type='application/ld+json';s.className='ldp';s.textContent=JSON.stringify(o);document.head.appendChild(s)};
 if(ld)add(ld);if(h.startsWith('service-')){const fs=SVI[h.slice(8)];if(fs&&fs.faq)add({"@context":"https://schema.org","@type":"FAQPage","mainEntity":fs.faq.map(q=>({"@type":"Question","name":q[0],"acceptedAnswer":{"@type":"Answer","text":q[1]}}))})}if(crumbs.length>1)add({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":crumbs.map((c,i)=>({"@type":"ListItem","position":i+1,"name":c[0],"item":SITE+c[1]}))})};
 /* ---------- resources ---------- */

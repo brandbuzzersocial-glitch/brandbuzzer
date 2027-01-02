@@ -50,3 +50,8 @@
 /shop/* /services/ 301
 /:slug/feed/ /blog/ 301
 /feed/ /blog/feed.xml 301
+/pricing-plans /services/ 301
+/pricing-plans/ /services/ 301
+/2025/* /blog/ 301
+/embed / 301
+/embed/ / 301
